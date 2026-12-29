@@ -1,0 +1,14 @@
+[Unit]
+Description=VisionGuard 停留警報通報（LLM 在電腦 hong.local，連不上就用固定句型；推 Telegram）
+After=network-online.target visionguard.service
+Wants=network-online.target
+
+[Service]
+User=pi_user
+WorkingDirectory=/home/pi_user/visionguard
+ExecStart=/usr/bin/python3 -u notifier.py --host 127.0.0.1 --ollama http://hong.local:11434 --timeout 20 --telegram telegram.env
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

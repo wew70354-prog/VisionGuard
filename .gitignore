@@ -1,0 +1,7 @@
+__pycache__/
+*.log
+*.jsonl
+telegram.env
+background.json
+lift_state.json
+.godot/

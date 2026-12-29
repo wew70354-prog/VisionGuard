@@ -1,0 +1,215 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/floor.gd" id="2_floor"]
+[ext_resource type="Script" path="res://scripts/obstacle.gd" id="3_obs"]
+[ext_resource type="Script" path="res://scripts/vision_renderer.gd" id="4_vision"]
+[ext_resource type="Script" path="res://scripts/sim_lidar.gd" id="5_lidar"]
+[ext_resource type="Script" path="res://scripts/tcp_lidar.gd" id="6_tcp"]
+[ext_resource type="PackedScene" path="res://view_3d.tscn" id="7_v3d"]
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="Node2D" parent="World"]
+script = ExtResource("2_floor")
+
+[node name="WallN" type="StaticBody2D" parent="World"]
+position = Vector2(640, 75)
+script = ExtResource("3_obs")
+size = Vector2(1010, 10)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="WallS" type="StaticBody2D" parent="World"]
+position = Vector2(640, 705)
+script = ExtResource("3_obs")
+size = Vector2(1010, 10)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="WallW" type="StaticBody2D" parent="World"]
+position = Vector2(135, 390)
+script = ExtResource("3_obs")
+size = Vector2(10, 640)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="WallE" type="StaticBody2D" parent="World"]
+position = Vector2(1145, 390)
+script = ExtResource("3_obs")
+size = Vector2(10, 640)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="PartitionTop" type="StaticBody2D" parent="World"]
+position = Vector2(760, 195)
+script = ExtResource("3_obs")
+size = Vector2(10, 230)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="PartitionBottom" type="StaticBody2D" parent="World"]
+position = Vector2(760, 565)
+script = ExtResource("3_obs")
+size = Vector2(10, 270)
+color = Color(0.62, 0.64, 0.68, 1)
+height = 2.4
+draggable = false
+
+[node name="Rack1" type="StaticBody2D" parent="World"]
+position = Vector2(880, 170)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Rack2" type="StaticBody2D" parent="World"]
+position = Vector2(880, 300)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Rack3" type="StaticBody2D" parent="World"]
+position = Vector2(880, 580)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Rack4" type="StaticBody2D" parent="World"]
+position = Vector2(1060, 170)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Rack5" type="StaticBody2D" parent="World"]
+position = Vector2(1060, 300)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Rack6" type="StaticBody2D" parent="World"]
+position = Vector2(1060, 560)
+script = ExtResource("3_obs")
+color = Color(0.3, 0.45, 0.62, 1)
+
+[node name="Pillar" type="StaticBody2D" parent="World"]
+position = Vector2(520, 300)
+script = ExtResource("3_obs")
+size = Vector2(40, 40)
+color = Color(0.5, 0.52, 0.56, 1)
+height = 2.4
+
+[node name="Desk1" type="StaticBody2D" parent="World"]
+position = Vector2(300, 170)
+script = ExtResource("3_obs")
+kind = 1
+size = Vector2(120, 60)
+height = 0.75
+color = Color(0.66, 0.5, 0.33, 1)
+
+[node name="Chair1" type="StaticBody2D" parent="World"]
+position = Vector2(300, 232)
+script = ExtResource("3_obs")
+kind = 2
+size = Vector2(45, 45)
+height = 0.85
+color = Color(0.32, 0.58, 0.52, 1)
+
+[node name="Desk2" type="StaticBody2D" parent="World"]
+position = Vector2(560, 170)
+script = ExtResource("3_obs")
+kind = 1
+size = Vector2(120, 60)
+height = 0.75
+color = Color(0.66, 0.5, 0.33, 1)
+
+[node name="Chair2" type="StaticBody2D" parent="World"]
+position = Vector2(565, 236)
+rotation = 0.25
+script = ExtResource("3_obs")
+kind = 2
+size = Vector2(45, 45)
+height = 0.85
+color = Color(0.32, 0.58, 0.52, 1)
+
+[node name="Desk3" type="StaticBody2D" parent="World"]
+position = Vector2(300, 630)
+script = ExtResource("3_obs")
+kind = 1
+size = Vector2(120, 60)
+height = 0.75
+color = Color(0.66, 0.5, 0.33, 1)
+
+[node name="Chair3" type="StaticBody2D" parent="World"]
+position = Vector2(300, 568)
+rotation = 3.14159
+script = ExtResource("3_obs")
+kind = 2
+size = Vector2(45, 45)
+height = 0.85
+color = Color(0.32, 0.58, 0.52, 1)
+
+[node name="Desk4" type="StaticBody2D" parent="World"]
+position = Vector2(560, 630)
+script = ExtResource("3_obs")
+kind = 1
+size = Vector2(120, 60)
+height = 0.75
+color = Color(0.66, 0.5, 0.33, 1)
+
+[node name="Chair4" type="StaticBody2D" parent="World"]
+position = Vector2(560, 568)
+rotation = 3.14159
+script = ExtResource("3_obs")
+kind = 2
+size = Vector2(45, 45)
+height = 0.85
+color = Color(0.32, 0.58, 0.52, 1)
+
+[node name="Chair5" type="StaticBody2D" parent="World"]
+position = Vector2(470, 420)
+rotation = 0.8
+script = ExtResource("3_obs")
+kind = 2
+size = Vector2(45, 45)
+height = 0.85
+color = Color(0.32, 0.58, 0.52, 1)
+
+[node name="Walker" type="StaticBody2D" parent="World"]
+position = Vector2(650, 290)
+script = ExtResource("3_obs")
+radius = 25.0
+color = Color(0.95, 0.75, 0.25, 1)
+height = 1.1
+patrol = PackedVector2Array(650, 290, 650, 500, 700, 370, 960, 460, 700, 370)
+
+[node name="VisionRenderer" type="Node2D" parent="." node_paths=PackedStringArray("sensor")]
+script = ExtResource("4_vision")
+sensor = NodePath("../SimLidar")
+
+[node name="SimLidar" type="Node2D" parent="."]
+position = Vector2(380, 420)
+script = ExtResource("5_lidar")
+
+[node name="TcpLidar" type="Node" parent="."]
+script = ExtResource("6_tcp")
+
+[node name="View3DLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="View3D" parent="View3DLayer" instance=ExtResource("7_v3d")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Info" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 1264.0
+offset_bottom = 70.0
+
+[connection signal="scan_ready" from="SimLidar" to="VisionRenderer" method="on_scan"]
+[connection signal="scan_ready" from="SimLidar" to="." method="_on_scan"]
+[connection signal="scan_ready" from="TcpLidar" to="VisionRenderer" method="on_scan"]
+[connection signal="scan_ready" from="TcpLidar" to="." method="_on_scan"]

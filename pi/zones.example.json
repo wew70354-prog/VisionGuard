@@ -1,0 +1,5 @@
+[
+  {"name": "入口", "from_deg": -20, "to_deg": 20, "max_mm": 2500},
+  {"name": "左側走道", "from_deg": 30, "to_deg": 100},
+  {"name": "右側走道", "from_deg": -100, "to_deg": -30}
+]
